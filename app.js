@@ -1,31 +1,32 @@
-require('dotenv').config();
-const express = require('express');
-const db = require('./config/database');
+    require('dotenv').config();
 
-const app = express();
-const PORT = process.env.PORT || 3000;
+    const express = require('express');
+    const db = require('./config/database');
 
-app.use(express.json());
+    const app = express();
+    const PORT = process.env.PORT || 3000;
 
-app.get('/test-db', async (req, res) => {
-    try {
-        const [rows] = await db.query('SELECT 1 AS hasil');
+    app.use(express.json());
 
-        res.json({
-            success: true,
-            message: 'Koneksi database berhasil!',
-            data: rows
-        });
-    } catch (error) {
-        console.error(error);
+    app.get('/test-db', async (req, res) => {
+        try {
+            const [rows] = await db.query('SELECT 1 AS hasil');
 
-        res.status(500).json({
-            success: false,
-            message: 'Koneksi database gagal.'
-        });
-    }
-});
+            res.json({
+                success: true,
+                message: 'Koneksi database berhasil!',
+                data: rows
+            });
+        } catch (error) {
+            console.error(error);
 
-app.listen(PORT, () => {
-    console.log(`Server berjalan di http://localhost:${PORT}`);
-});
+            res.status(500).json({
+                success: false,
+                message: 'Koneksi database gagal.'
+            });
+        }
+    });
+
+    app.listen(PORT, () => {
+        console.log(`Server berjalan di http://localhost:${PORT}`);
+    });
