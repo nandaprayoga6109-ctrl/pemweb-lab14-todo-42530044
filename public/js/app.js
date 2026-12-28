@@ -332,8 +332,11 @@ taskForm.addEventListener('submit', async (event) => {
             }
         );
 
-        showToast(result.message ||
-            (isEditMode ? 'Tugas berhasil diperbarui.' : 'Tugas berhasil disimpan.'));
+        showToast(
+    isEditMode
+        ? 'Tugas berhasil diperbarui.'
+        : 'Tugas berhasil ditambahkan.'
+);
 
         resetFormMode();
         await loadTasks();
