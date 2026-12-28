@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Manajemen Tugas</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TaskFlow</h1>
+            <p>Kelola tugas kuliah dan aktivitasmu dengan mudah.</p>
+        </header>
+
+        <main>
+            <section class="task-form">
+                <h2>Tambah Tugas</h2>
+
+                <form id="taskForm">
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Masukkan nama tugas"
+                        required
+                    >
+
+                    <select id="category" required>
+                        <option value="Kuliah">Kuliah</option>
+                        <option value="Praktikum">Praktikum</option>
+                        <option value="Proyek UAS">Proyek UAS</option>
+                        <option value="Pribadi">Pribadi</option>
+                    </select>
+
+                    <select id="priority" required>
+                        <option value="Tinggi">Tinggi</option>
+                        <option value="Sedang" selected>Sedang</option>
+                        <option value="Rendah">Rendah</option>
+                    </select>
+
+                    <input type="date" id="due_date">
+
+                    <button type="submit">Tambah Tugas</button>
+                </form>
+            </section>
+
+            <section class="task-list">
+                <h2>Daftar Tugas</h2>
+                <div id="taskContainer">
+                    <p>Memuat tugas...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
